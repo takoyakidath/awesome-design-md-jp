@@ -7,7 +7,9 @@
 1. `template/DESIGN.md` をコピーして `design-md/<サービス名>/DESIGN.md` を作成
 2. 実際のサイトのCSSを分析して正確な値を記述
 3. 推測は避け、computed style や公開されているデザイントークンに基づく
-4. Pull Request を作成
+4. [CATALOG.md](CATALOG.md) の一覧表に 1 行足す
+5. `node scripts/build-index.mjs` で索引 `index/INDEX.md` を作り直し、一緒にコミットする
+6. Pull Request を作成（このフォークでは直接コミットでよい）
 
 ## 品質基準
 
@@ -33,7 +35,7 @@ design-md/
     └── DESIGN.md
 ```
 
-サービス名はローマ字小文字、ハイフン区切りとする（例: `smart-hr` ではなく `smarthr`）。
+サービス名（ディレクトリ名）はローマ字小文字。社名・サービス名が一語ならそのまま（例: `smarthr`）、複数語なら単語をハイフンで区切ってよい（例: `digital-go`、`grand-seiko`）。
 
 ## セクション構成
 
