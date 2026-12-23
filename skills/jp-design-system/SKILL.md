@@ -69,8 +69,29 @@ grep -iE '信頼|ニュートラル|SaaS|Fintech' <repo>/index/INDEX.md
 ```sh
 echo '[{"slug":"muji","reason":"余白が広く静か"},{"slug":"smarthr","reason":"業務UIの信頼感"}]' \
   | node <repo>/skills/jp-design-system/make-compare.mjs /tmp/jp-design-compare.html
-open /tmp/jp-design-compare.html
 ```
+
+このスキルは Mac でも Linux（WSL を含む）でも使います。**開く前に必ず `uname -s` で OS を確認し**、その OS の方法で開きます。
+
+```sh
+f=/tmp/jp-design-compare.html   # 絶対パスにする
+case "$(uname -s)" in
+  Darwin)
+    open "$f" ;;
+  Linux)
+    if curl -fsS -m 5 -o /dev/null -X PUT "http://127.0.0.1:9333/json/new?file://$f" 2>/dev/null; then echo "claude-deck のブラウザで開きました"
+    elif command -v xdg-open >/dev/null; then xdg-open "$f"
+    else echo "開く方法がありません: $f"
+    fi ;;
+  *)
+    echo "開く方法がありません: $f" ;;
+esac
+```
+
+- **Mac（Darwin）**: `open` で普段のブラウザに開きます。claude-deck は使いません
+- **Linux**: まず [claude-deck](https://github.com/takoyakidath/claude-deck) の共用ブラウザ（Linux の中の Chromium）で開きます。開けたら「claude-deck の 🌐 で『候補の比較』のタブを見てください」と伝えます。WSL でも Windows 側のコマンドやブラウザは使いません
+
+開く方法が無い、または失敗したときは、ファイルの絶対パスを伝えてユーザーに開いてもらいます。開いてもらえるまで、見た目の感想を前提に進めません。
 
 （一時ファイルの置き場所は、作業用の一時ディレクトリがあればそちらを使います。）
 
